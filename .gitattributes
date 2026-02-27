@@ -1,0 +1,6 @@
+* text=auto
+*.bas text eol=lf
+*.cls text eol=lf
+*.frm text eol=lf
+*.pq text eol=lf
+*.md text eol=lf

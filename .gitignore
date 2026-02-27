@@ -1,0 +1,23 @@
+# Excel workbooks and temporary lock files
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+~$*
+
+# Local data and private configuration
+data/
+config/local/
+*.env
+.env*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated output
+output/
+outputs/
+dist/
