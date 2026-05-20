@@ -66,7 +66,7 @@ Sub ALTAddCol()
         .Cells(34, colJob).Formula = "=SUM(" & .Cells(11, colJob).Address(False, False) & ":" & .Cells(32, colJob).Address(False, False) & ")"
         
         ' Row 35 = Copies formula from the left cell
-        .Cells(35, colJob).Formula = "=$M$4"
+        .Cells(35, colJob).Formula = "=$L$4"
         
         ' Row 36 formula = S34 / (1 - S35) in your column
         .Cells(36, colJob).Formula = "=" & .Cells(34, colJob).Address(True, False) & "/(1-" & .Cells(35, colJob).Address(True, False) & ")"
@@ -93,6 +93,11 @@ Sub ALTAddCol()
     
  
     With wsLabor
+        ' Row 4 = Job Summary row 8
+        .Cells(4, colLabor).Formula = _
+        "=IF('" & wsJob.Name & "'!" & wsJob.Cells(8, colJob).Address(False, False) & _
+        "=0,"""",'" & wsJob.Name & "'!" & wsJob.Cells(8, colJob).Address(False, False) & ")"
+        
         ' Row 18 formula
         .Cells(18, colLabor).Formula = "=SUM(" & .Cells(7, colLabor).Address(False, False) & ":" & .Cells(17, colLabor).Address(False, False) & ")"
         

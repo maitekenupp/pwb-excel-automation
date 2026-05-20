@@ -1,5 +1,5 @@
 Attribute VB_Name = "DplyMenu"
-Attribute VB_Base = "0{B4B46686-A207-4FCA-9951-EC6B981D0C14}{A881AF16-203B-4B12-8408-13092D51989B}"
+Attribute VB_Base = "0{C1C881E0-BF06-4C7A-B6C4-9BFCA885C192}{BC242844-D8B6-4BD5-9633-BEFE8ABB6E4D}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
@@ -11,18 +11,18 @@ Option Explicit
 Private Sub menuShow_Click()
     
     ' Show your main menu form
-    If Not IsFormLoaded("frmMENU") Then
+    
         frmMENU.Show vbModeless
-    End If
+   
 
 End Sub
 
 Private Sub menuHide_Click()
     
     ' Hide your main menu form
-    If IsFormLoaded("frmMENU") Then
+    
         Unload frmMENU
-    End If
+   
 
 End Sub
 

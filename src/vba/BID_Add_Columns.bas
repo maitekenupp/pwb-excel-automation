@@ -94,10 +94,10 @@ Sub BIDAddCol()
     
     
     With wsLabor
-        ' Row 5 = Job Summary row 9
-        .Cells(5, colLabor).Formula = _
-        "=IF('" & wsJob.Name & "'!" & wsJob.Cells(9, colJob).Address(False, False) & _
-        "=0,"""",'" & wsJob.Name & "'!" & wsJob.Cells(9, colJob).Address(False, False) & ")"
+        ' Row 4 = Job Summary row 8
+        .Cells(4, colLabor).Formula = _
+        "=IF('" & wsJob.Name & "'!" & wsJob.Cells(8, colJob).Address(False, False) & _
+        "=0,"""",'" & wsJob.Name & "'!" & wsJob.Cells(8, colJob).Address(False, False) & ")"
                 
         ' Row 18
         .Cells(18, colLabor).Formula = "=SUM(" & .Cells(7, colLabor).Address(False, False) & ":" & .Cells(17, colLabor).Address(False, False) & ")"

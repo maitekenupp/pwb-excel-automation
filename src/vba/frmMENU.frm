@@ -1,5 +1,5 @@
 Attribute VB_Name = "frmMENU"
-Attribute VB_Base = "0{69736B28-C822-4257-A959-359929490753}{CB6CB43B-CD06-4F13-80BB-D1C631027AFB}"
+Attribute VB_Base = "0{0854FA83-000B-41C1-9738-F8B1A6695CB5}{79F132A8-36EC-40F9-8CEF-B3F17F35DD98}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
@@ -7,15 +7,22 @@ Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
 #If VBA7 Then
-    ' 64-bit and 32-bit Office (VBA7) declarations
     Private Declare PtrSafe Function FindWindow Lib "user32" Alias "FindWindowA" _
         (ByVal lpClassName As String, ByVal lpWindowName As String) As LongPtr
 
-    Private Declare PtrSafe Function GetWindowLongPtr Lib "user32" Alias "GetWindowLongPtrA" _
-        (ByVal hwnd As LongPtr, ByVal nIndex As Long) As LongPtr
+    #If Win64 Then
+        Private Declare PtrSafe Function GetWindowLongPtr Lib "user32" Alias "GetWindowLongPtrA" _
+            (ByVal hwnd As LongPtr, ByVal nIndex As Long) As LongPtr
 
-    Private Declare PtrSafe Function SetWindowLongPtr Lib "user32" Alias "SetWindowLongPtrA" _
-        (ByVal hwnd As LongPtr, ByVal nIndex As Long, ByVal dwNewLong As LongPtr) As LongPtr
+        Private Declare PtrSafe Function SetWindowLongPtr Lib "user32" Alias "SetWindowLongPtrA" _
+            (ByVal hwnd As LongPtr, ByVal nIndex As Long, ByVal dwNewLong As LongPtr) As LongPtr
+    #Else
+        Private Declare PtrSafe Function GetWindowLongPtr Lib "user32" Alias "GetWindowLongA" _
+            (ByVal hwnd As LongPtr, ByVal nIndex As Long) As LongPtr
+
+        Private Declare PtrSafe Function SetWindowLongPtr Lib "user32" Alias "SetWindowLongA" _
+            (ByVal hwnd As LongPtr, ByVal nIndex As Long, ByVal dwNewLong As LongPtr) As LongPtr
+    #End If
 
     Private Declare PtrSafe Function DrawMenuBar Lib "user32" _
         (ByVal hwnd As LongPtr) As Long
@@ -220,28 +227,40 @@ Private Sub RefreshAltDropdown(Optional ByVal keepSelection As Boolean = True)
     isRefreshing = True
 
     Dim wsJob As Worksheet
-    Dim startCol As Long, endCol As Long, lastCol As Long
+    Dim startCol As Long, endCol As Long
     Dim i As Long
-    Dim rngHeader As Range
     Dim prevValue As String
     Dim foundIndex As Long
+    Dim leadAdminHeader As Range
+    Dim awardedHeader As Range
 
     Set wsJob = ThisWorkbook.Sheets("Job Summary")
 
-    ' Save current selection
     prevValue = ""
     If keepSelection Then prevValue = Trim$(CStr(cmbColumns.Value))
 
-    startCol = wsJob.Range("W8").Column
+    Set leadAdminHeader = wsJob.Rows(8).Find( _
+        What:="LEAD ADMIN", _
+        LookIn:=xlValues, _
+        LookAt:=xlWhole)
 
-    Set rngHeader = wsJob.Rows(8).Find(What:="AWARDED CONTRACT AMOUNT", LookIn:=xlValues, LookAt:=xlWhole)
-    If rngHeader Is Nothing Then
+    If leadAdminHeader Is Nothing Then
+        MsgBox "'LEAD ADMIN' column not found in Job Summary!"
+        GoTo SafeExit
+    End If
+
+    Set awardedHeader = wsJob.Rows(8).Find( _
+        What:="AWARDED CONTRACT AMOUNT", _
+        LookIn:=xlValues, _
+        LookAt:=xlWhole)
+
+    If awardedHeader Is Nothing Then
         MsgBox "'AWARDED CONTRACT AMOUNT' column not found in Job Summary!"
         GoTo SafeExit
     End If
 
-    lastCol = rngHeader.Column
-    endCol = lastCol - 2
+    startCol = leadAdminHeader.Column + 1
+    endCol = awardedHeader.Column - 2
 
     cmbColumns.Clear
 
@@ -251,9 +270,9 @@ Private Sub RefreshAltDropdown(Optional ByVal keepSelection As Boolean = True)
         End If
     Next i
 
-    ' Restore selection if it still exists
     If keepSelection And prevValue <> "" Then
         foundIndex = -1
+
         For i = 0 To cmbColumns.ListCount - 1
             If StrComp(Trim$(cmbColumns.List(i)), prevValue, vbTextCompare) = 0 Then
                 foundIndex = i
@@ -268,6 +287,7 @@ Private Sub RefreshAltDropdown(Optional ByVal keepSelection As Boolean = True)
 
 SafeExit:
     isRefreshing = False
+
 End Sub
     
 

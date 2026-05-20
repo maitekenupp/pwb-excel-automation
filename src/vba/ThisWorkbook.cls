@@ -9,7 +9,7 @@ Attribute VB_Customizable = True
 Private Sub Workbook_Open()
 
     Application.ScreenUpdating = False
-
+      
     Dim ws As Worksheet
     Dim defaultSheet As Worksheet
     Dim endCol As Long
@@ -21,14 +21,19 @@ Private Sub Workbook_Open()
         ws.Unprotect Password:="<CONFIGURE_LOCALLY>"
         ws.Cells.Locked = False
 
-        If Not ws Is Sheet15 Then
+        If Not (ws Is Sheet15 Or ws Is Sheet16) Then
 
             On Error Resume Next
             ws.Cells.SpecialCells(xlCellTypeFormulas).Locked = True
             
+            If Val(Replace(ws.CodeName, "Sheet", "")) >= 22 Then
+                ws.Range("G14:G34,L14:L24,O11:BB72").Locked = False
+            End If
+            
             If ws.Name = "JOB SUMMARY" Then
                 endCol = Application.Match("AWARDED CONTRACT AMOUNT", ws.Rows(8), 0) - 1
                 ws.Range(ws.Cells(35, 7), ws.Cells(35, endCol)).Locked = False
+                ws.Range("S39").Locked = False
             End If
             
             On Error GoTo 0
@@ -54,6 +59,7 @@ Private Sub Workbook_Open()
     defaultSheet.Activate
     defaultSheet.Range("F2").Select
     
+    Application.EnableEvents = True
     Application.ScreenUpdating = True
 
 End Sub
@@ -86,3 +92,7 @@ Private Sub Workbook_SheetActivate(ByVal Sh As Object)
     End Select
 
 End Sub
+
+
+
+
