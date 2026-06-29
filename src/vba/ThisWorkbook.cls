@@ -30,11 +30,20 @@ Private Sub Workbook_Open()
                 ws.Range("G14:G34,L14:L24,O11:BB72").Locked = False
             End If
             
-            If ws.Name = "JOB SUMMARY" Then
-                endCol = Application.Match("AWARDED CONTRACT AMOUNT", ws.Rows(8), 0) - 1
-                ws.Range(ws.Cells(35, 7), ws.Cells(35, endCol)).Locked = False
-                ws.Range("S39").Locked = False
-            End If
+        If ws.Name = "JOB SUMMARY" Then
+        
+            endCol = Application.Match("AWARDED CONTRACT AMOUNT", ws.Rows(8), 0) - 1
+            ws.Range(ws.Cells(35, 7), ws.Cells(35, endCol)).Locked = False
+            ws.Range(ws.Cells(11, 6), ws.Cells(31, endCol)).Locked = False
+        
+            ' Dynamic column based on header
+            Dim targetCol As Long
+            
+            targetCol = Application.Match("TRAVEL", ws.Rows(8), 0)
+            
+            ws.Cells(39, targetCol).Locked = False
+        
+        End If
             
             On Error GoTo 0
 
@@ -58,6 +67,7 @@ Private Sub Workbook_Open()
     
     defaultSheet.Activate
     defaultSheet.Range("F2").Select
+    Sheet15.InitQueryEvent
     
     Application.EnableEvents = True
     Application.ScreenUpdating = True

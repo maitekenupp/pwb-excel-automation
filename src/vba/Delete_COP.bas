@@ -5,6 +5,7 @@ Public Sub DeleteCOP()
 
     On Error GoTo CleanFail
     Application.ScreenUpdating = False
+    Application.DisplayAlerts = False
 
     Dim originalSheet As Worksheet
     Set originalSheet = ThisWorkbook.Sheets("Job Summary")
@@ -13,7 +14,6 @@ Public Sub DeleteCOP()
     Set wsJob = ThisWorkbook.Sheets("Job Summary")
     Set wsLabor = ThisWorkbook.Sheets("Labor")
 
-    ' ===== Determine blocked columns (dynamic) =====
     Dim awardedCell As Range, awardedLaborCell As Range
     Dim blockedColJob As Long, blockedColLabor As Long
 
@@ -28,10 +28,9 @@ Public Sub DeleteCOP()
     If Not awardedLaborCell Is Nothing Then
         blockedColLabor = awardedLaborCell.Column + 2
     Else
-        blockedColLabor = 0 ' no blocking if header not found
+        blockedColLabor = 0
     End If
 
-    ' ===== Ask COP number =====
     Dim copNumber As String, copName As String
     copNumber = InputBox("Enter COP number to delete:")
     If copNumber = "" Then GoTo CleanExit
@@ -39,8 +38,6 @@ Public Sub DeleteCOP()
     copName = "COP" & copNumber
 
     If MsgBox("Delete " & copName & "?", vbYesNo + vbQuestion, "Confirm Delete") = vbNo Then GoTo CleanExit
-
-    Application.DisplayAlerts = False
 
     ' ===== DELETE COLUMN IN JOB SUMMARY =====
     Dim foundJob As Range
@@ -53,7 +50,12 @@ Public Sub DeleteCOP()
                    vbCritical, "Action blocked"
             GoTo CleanExit
         End If
-        wsJob.Columns(foundJob.Column).Delete
+
+        ' Rows 1:6 untouched
+        wsJob.Range( _
+            wsJob.Cells(7, foundJob.Column), _
+            wsJob.Cells(48, foundJob.Column) _
+        ).Delete Shift:=xlToLeft
     End If
 
     ' ===== DELETE COLUMN IN LABOR =====
@@ -66,7 +68,12 @@ Public Sub DeleteCOP()
                    vbCritical, "Action blocked"
             GoTo CleanExit
         End If
-        wsLabor.Columns(foundLabor.Column).Delete
+
+        ' Rows 1:2 untouched
+        wsLabor.Range( _
+            wsLabor.Cells(3, foundLabor.Column), _
+            wsLabor.Cells(45, foundLabor.Column) _
+        ).Delete Shift:=xlToLeft
     End If
 
     ' ===== DELETE COP SHEET =====
@@ -77,7 +84,6 @@ Public Sub DeleteCOP()
 
     MsgBox copName & " deleted successfully!", vbInformation
 
-    
 CleanExit:
     Application.Calculate
     Application.DisplayAlerts = True
@@ -85,8 +91,6 @@ CleanExit:
     Exit Sub
 
 CleanFail:
-    ' optional: MsgBox "Error: " & Err.Description, vbCritical
     Resume CleanExit
 
 End Sub
-

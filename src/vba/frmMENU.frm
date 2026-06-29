@@ -1,5 +1,5 @@
 Attribute VB_Name = "frmMENU"
-Attribute VB_Base = "0{0854FA83-000B-41C1-9738-F8B1A6695CB5}{79F132A8-36EC-40F9-8CEF-B3F17F35DD98}"
+Attribute VB_Base = "0{8E51E41A-322C-43F1-A59C-56E5CC1EBD94}{2A620A1C-A84F-4153-922E-82C34880533D}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
