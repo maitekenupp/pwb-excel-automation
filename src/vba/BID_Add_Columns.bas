@@ -34,7 +34,7 @@ Sub BIDAddCol()
     colLabor = rngHeader.Column
 
     ' Keep enough rows included for formulas/formatting
-    lastRowJob = 48
+    lastRowJob = 50
     lastRowLabor = 45
 
     ' =========================

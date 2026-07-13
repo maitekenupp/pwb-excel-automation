@@ -31,7 +31,7 @@ Sub ALTAddCol()
     End If
     colLabor = rngHeader.Column - 1
 
-    lastRowJob = 48
+    lastRowJob = 50
     lastRowLabor = 45
 
     ' Job Summary: rows 1 to 6 untouched, shift from row 7 down

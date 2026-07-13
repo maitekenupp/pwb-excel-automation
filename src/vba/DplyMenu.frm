@@ -1,5 +1,5 @@
 Attribute VB_Name = "DplyMenu"
-Attribute VB_Base = "0{2A38B1CA-A3AA-403E-8822-D5A1F09AE0DA}{06A05510-5B53-4248-85E8-2698FCF32385}"
+Attribute VB_Base = "0{106A8B0A-00D8-4E9A-8FCE-3B3BE5664414}{F33078C3-8A1E-4515-BC2D-82FEA9074958}"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True

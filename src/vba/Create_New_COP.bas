@@ -101,7 +101,7 @@ Sub CreateNewCOP()
     ' PARTIAL INSERTS
     ' =========================
 
-    lastRowJob = 48
+    lastRowJob = 50
     lastRowLabor = 45
 
     ' -------------------------
