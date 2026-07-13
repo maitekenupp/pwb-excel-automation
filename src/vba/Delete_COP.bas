@@ -54,7 +54,7 @@ Public Sub DeleteCOP()
         ' Rows 1:6 untouched
         wsJob.Range( _
             wsJob.Cells(7, foundJob.Column), _
-            wsJob.Cells(48, foundJob.Column) _
+            wsJob.Cells(50, foundJob.Column) _
         ).Delete Shift:=xlToLeft
     End If
 

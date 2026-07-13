@@ -82,7 +82,7 @@ Sub BIDAddCol()
         .Cells(32, colJob).Formula = "=(((SUM(" & .Cells(11, colJob).Address(False, False) & ":" & .Cells(31, colJob).Address(False, False) & ")+(SUM(" & .Cells(11, colJob).Address(False, False) & ":" & .Cells(31, colJob).Address(False, False) & ")*0.3))+" & .Cells(40, colJob).Address(False, False) & ")*0.0057)-((SUM(" & .Cells(11, colJob).Address(False, False) & ":" & .Cells(31, colJob).Address(False, False) & "))*0.0035)"
 
         .Cells(34, colJob).Formula = "=SUM(" & .Cells(11, colJob).Address(False, False) & ":" & .Cells(32, colJob).Address(False, False) & ")"
-        .Cells(35, colJob).Formula = "=$M$4"
+        .Cells(35, colJob).Formula = "=$L$3"
         .Cells(36, colJob).Formula = "=" & .Cells(34, colJob).Address(True, False) & "/(1-" & .Cells(35, colJob).Address(True, False) & ")"
         .Cells(38, colJob).Formula = "='" & wsLabor.Name & "'!" & wsLabor.Cells(22, colLabor).Address(False, False)
         .Cells(39, colJob).Formula = "=SUM(" & .Cells(40, colJob).Address(True, False) & "-" & .Cells(38, colJob).Address(True, False) & ")/" & .Cells(40, colJob).Address(True, False)

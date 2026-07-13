@@ -68,7 +68,7 @@ Sub ALTDelCol()
 
     If response <> vbYes Then GoTo SafeExit
 
-    lastRowJob = wsJob.Cells(wsJob.Rows.Count, colToDeleteJob).End(xlUp).Row
+    lastRowJob = Application.Max(50, wsJob.Cells(wsJob.Rows.Count, colToDeleteJob).End(xlUp).Row)
     lastRowLabor = wsLabor.Cells(wsLabor.Rows.Count, colToDeleteLabor).End(xlUp).Row
 
     ' Job Summary: rows 1 to 6 untouched, shift left from row 7 down
