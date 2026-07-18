@@ -92,7 +92,7 @@ let
                     afterColon = Text.AfterDelimiter([JobHeader], ":"),
                     trimmed = Text.Trim(afterColon),
                     firstPart = Text.BeforeDelimiter(trimmed, " "),
-                    jobID = Text.Select(firstPart, {"0".."9"})
+                    jobID = Text.Select(firstPart, {"0".."9", "."})
                 in
                     jobID
             otherwise null,

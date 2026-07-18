@@ -21,7 +21,7 @@ Private Sub Workbook_Open()
         ws.Unprotect Password:="<CONFIGURE_LOCALLY>"
         ws.Cells.Locked = False
 
-        If Not (ws Is Sheet15 Or ws Is Sheet16) Then
+        If Not (ws Is Sheet14 Or ws Is Sheet15 Or ws Is Sheet16) Then
 
             On Error Resume Next
             ws.Cells.SpecialCells(xlCellTypeFormulas).Locked = True
@@ -102,7 +102,6 @@ Private Sub Workbook_SheetActivate(ByVal Sh As Object)
     End Select
 
 End Sub
-
 
 
 

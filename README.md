@@ -15,6 +15,7 @@ Version 3.0 is a pre-existing baseline that was not originally authored by the r
 | 5.2 | Broad VBA refactoring and refresh-event handling |
 | 5.3 | Job-row handling extended from row 48 to row 50 |
 | 5.4 | Additional row-handling and formula-reference fixes |
+| 5.4.1 | Decimal job-ID support and intentional Travel sheet unlock behavior |
 
 ## Repository structure
 
